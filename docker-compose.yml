@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    command: ["gunicorn", "-c", "gunicorn.conf.py"]
+    # command: ["sleep", "infinity"]  # For debugging
+    tty: true
+    volumes:
+      - .:/app
+    links:
+      - redis
+
+  redis:
+    image: "redis:latest"
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - .docker/redis/redis.conf:/usr/local/etc/redis/redis.conf
+
+  # redis-commander:
+  #   image: ghcr.io/joeferner/redis-commander:latest
+  #   ports:
+  #     - "8081:8081"
+  #   environment:
+  #     - REDIS_HOSTS=myredis:redis:6379
+  #     - REDIS_USERNAME=myuser
+  #     - REDIS_PASSWORD=mypassword
+  #   links:
+  #     - redis
+    
